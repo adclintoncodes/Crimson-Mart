@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block title %}: Catalogue{% endblock %}
+
+{% block main %}
+<section class="py-5">
+  <div class="container">
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <div class="mb-4">
+      <h1 class="cm-heading mb-1">Our Catalogue</h1>
+      <p class="cm-sub mb-0">Discover amazing products, all in one place.</p>
+    </div>
+
+    <!-- ===================== CATEGORY PILLS + SEARCH ===================== -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+      <div class="d-flex flex-wrap gap-2">
+        {% set cats = ["All Items", "Electronics", "Fashion", "Home & Living", "Accessories", "Books", "Other"] %}
+        {% for c in cats %}
+          <button type="button" class="cat-pill {% if loop.first %}active{% endif %}">{{ c }}</button>
+        {% endfor %}
+      </div>
+      <div class="search-wrap" style="min-width: 220px;">
+        <i class="bi bi-search"></i>
+        <input type="search" class="form-control" placeholder="Search products...">
+      </div>
+    </div>
+
+    <!-- ===================== SORT ROW ===================== -->
+    <div class="mb-4">
+      <label class="me-2 fw-semibold text-secondary">Sort by:</label>
+      <select class="sort-select">
+        <option>Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Top Rated</option>
+      </select>
+    </div>
+
+    <!-- ===================== PRODUCT GRID (from mart.db) ===================== -->
+    <div class="row g-4">
+      {% if products %}
+        {% for p in products %}
+          <div class="col-12 col-sm-6 col-lg-3">
+            {% with id=p.id, name=p.name, price=p.price, rating=p.rating,
+                    image=url_for('catalogue_image', item_id=p.id) %}
+              {% include "includes/product_card.html" %}
+            {% endwith %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="col-12 text-center py-5">
+          <p class="cm-sub">No items in stock yet.</p>
+          <a href="{{ url_for('sell') }}" class="btn btn-crimson">Sell an Item</a>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

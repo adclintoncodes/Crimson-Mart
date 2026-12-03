@@ -1,0 +1,120 @@
+{% extends "layout.html" %}
+{% block title %}: Sell{% endblock %}
+
+{% block main %}
+<section class="py-5">
+  <div class="container">
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <div class="mb-4">
+      <h1 class="cm-heading mb-1">Sell an Item</h1>
+      <p class="cm-sub mb-0">Upload a photo, set a price &amp; rating — it goes live in the catalogue.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ===================== SELL FORM ===================== -->
+      <div class="col-lg-6">
+        <div class="checkout-card">
+          <h5 class="fw-bold mb-3">List Your Product</h5>
+
+          <form action="{{ url_for('sell') }}" method="post" enctype="multipart/form-data">
+            <!-- Photo upload + preview -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Product Photo</label>
+              <input type="file" name="photo" id="photo" class="form-control"
+                     accept="image/png,image/jpeg,image/jpg,image/gif,image/webp,image/avif" required>
+              <div class="sell-preview mt-3 d-none" id="preview-wrap">
+                <img id="preview" alt="Preview">
+              </div>
+            </div>
+
+            <!-- Name -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Item Name</label>
+              <input type="text" name="name" class="form-control" placeholder="e.g. Desk Lamp" required>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Price (USD)</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input type="number" name="price" class="form-control" placeholder="0.00"
+                       min="0.01" step="0.01" required>
+              </div>
+            </div>
+
+            <!-- Number of items -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Number of items</label>
+              <input type="number" name="quantity" class="form-control" placeholder="0"
+                     min="1" step="1" required>
+            </div>
+
+            <!-- Rating 1–5 -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Your Rating</label>
+              <select name="rating" class="form-select sort-select w-100" required>
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+                <option value="2">★★☆☆☆ (2)</option>
+                <option value="1">★☆☆☆☆ (1)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-crimson w-100 py-2">
+              <i class="bi bi-tag-fill me-1"></i> List in Catalogue
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===================== YOUR LISTINGS ===================== -->
+      <div class="col-lg-6">
+        <div class="checkout-card">
+          <h5 class="fw-bold mb-3">Your Listings</h5>
+
+          {% if listings %}
+            {% for item in listings %}
+              <div class="d-flex align-items-center gap-3 py-3 {% if not loop.last %}border-bottom{% endif %}">
+                <img class="cart-item-img"
+                     src="{{ url_for('catalogue_image', item_id=item.id) }}"
+                     alt="{{ item.name }}">
+                <div class="flex-grow-1">
+                  <div class="fw-semibold">{{ item.name }}</div>
+                  <div class="text-secondary small">Qty: {{ item.quantity }}</div>
+                  <div class="stars small">
+                    {% for i in range(5) %}
+                      <i class="bi bi-star{{ '-fill' if i < item.rating else '' }}"></i>
+                    {% endfor %}
+                  </div>
+                </div>
+                <div class="price fw-bold">{{ item.price|usd }}</div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="cm-sub mb-0">No listings yet — upload your first item!</p>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  /* Live image preview before submit */
+  document.getElementById('photo').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    const wrap = document.getElementById('preview-wrap');
+    const img = document.getElementById('preview');
+    if (!file) { wrap.classList.add('d-none'); return; }
+    img.src = URL.createObjectURL(file);
+    wrap.classList.remove('d-none');
+  });
+</script>
+{% endblock %}

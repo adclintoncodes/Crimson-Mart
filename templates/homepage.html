@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+{% block title %}: Home{% endblock %}
+
+{% block main %}
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <!-- SVG waves -->
+  <svg class="hero-wave" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#E11D48" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#FB7185" stop-opacity="0.7"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#waveGrad)"
+          d="M0,220 C240,320 420,80 720,180 C1020,280 1200,100 1440,200 L1440,420 L0,420 Z"/>
+    <path fill="#BE123C" fill-opacity="0.45"
+          d="M0,280 C300,360 500,160 780,240 C1060,320 1240,180 1440,260 L1440,420 L0,420 Z"/>
+  </svg>
+
+  <img class="hero-skyline d-none d-md-block"
+       src="{{ url_for('serve_image', filename='Misty Crimson Gothic Campus Skyline.png') }}"
+       alt="">
+
+  <div class="container hero-content">
+    <div class="row align-items-start gy-4">
+      <div class="col-lg-6">
+        <h1 class="hero-title mb-3">
+          Welcome to<br><span>Crimson Mart</span>
+        </h1>
+        <p class="fs-5 text-secondary mb-0">Shop smarter. Together.</p>
+        <a href="{{ url_for('catalogue') }}" class="btn btn-crimson btn-lg hero-cta">
+          Browse Catalogue <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="col-lg-6 text-center text-lg-start">
+        <img class="hero-bag"
+             src="{{ url_for('serve_image', filename='Crimson Shopping Bag with Cart Icon.png') }}"
+             alt="Crimson Mart shopping bag">
+      </div>
+    </div>
+    <div class="hero-dots">
+      <span class="active"></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES BAR ===================== -->
+<section class="features-bar">
+  <div class="container">
+    <div class="features-row">
+      <div class="feature-item"><i class="bi bi-truck"></i> Fast Delivery</div>
+      <div class="feature-divider"></div>
+      <div class="feature-item"><i class="bi bi-shield-check"></i> Secure Payments</div>
+      <div class="feature-divider"></div>
+      <div class="feature-item"><i class="bi bi-people"></i> Peer-to-Peer Sharing</div>
+      <div class="feature-divider"></div>
+      <div class="feature-item"><i class="bi bi-heart"></i> Save Your Favourites</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SUB-CATALOGUE (from DB) ===================== -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <h2 class="cm-heading mb-0">Our Catalogue</h2>
+      <a href="{{ url_for('catalogue') }}" class="btn btn-outline-crimson">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for p in products %}
+        <div class="col-12 col-sm-6 col-lg-3">
+          {% with id=p.id, name=p.name, price=p.price, rating=p.rating,
+                  image=url_for('catalogue_image', item_id=p.id) %}
+            {% include "includes/product_card.html" %}
+          {% endwith %}
+        </div>
+      {% else %}
+        <div class="col-12">
+          <p class="cm-sub">No products yet — check back soon!</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

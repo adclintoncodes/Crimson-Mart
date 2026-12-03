@@ -1,0 +1,35 @@
+{# Shared auth backdrop — soft-blended waves + skyline, fills to footer #}
+
+<!-- Crimson SVG waves (bottom-left, fades into skyline) -->
+<svg class="auth-waves" viewBox="0 0 700 520" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="authWave1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="authWave2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="70%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#BE123C" stop-opacity="0.55"/>
+    </linearGradient>
+    <!-- Soft right fade so waves melt into the skyline -->
+    <linearGradient id="waveFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="55%" stop-color="#fff"/>
+      <stop offset="100%" stop-color="#000"/>
+    </linearGradient>
+    <mask id="waveMask">
+      <rect width="700" height="520" fill="url(#waveFade)"/>
+    </mask>
+  </defs>
+  <g mask="url(#waveMask)">
+    <path fill="url(#authWave1)"
+          d="M0,160 C120,90 200,280 340,200 C460,130 540,70 700,140 L700,520 L0,520 Z"/>
+    <path fill="url(#authWave2)"
+          d="M0,280 C140,210 220,360 380,300 C500,250 580,200 700,260 L700,520 L0,520 Z"/>
+  </g>
+</svg>
+
+<!-- Campus skyline — full height, masked soft into waves -->
+<img class="auth-skyline"
+     src="{{ url_for('serve_image', filename='Misty Crimson Gothic Campus Skyline.png') }}"
+     alt="">

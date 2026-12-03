@@ -1,0 +1,32 @@
+{# Reusable product card — pass: id, name, price, image, rating #}
+<div class="product-card">
+  <!-- Favorite heart -->
+  <button type="button" class="fav-btn" aria-label="Add to favorites">
+    <i class="bi bi-heart"></i>
+  </button>
+
+  <!-- Uniform image frame -->
+  <div class="product-img-wrap">
+    <img class="product-img" src="{{ image }}" alt="{{ name }}">
+  </div>
+
+  <!-- Name, stars, price, add-to-cart -->
+  <div class="d-flex justify-content-between align-items-end gap-2">
+    <div class="min-w-0">
+      <div class="fw-semibold text-truncate">{{ name }}</div>
+      <div class="stars mb-1">
+        {% for i in range(5) %}
+          <i class="bi bi-star{{ '-fill' if i < rating else '' }}"></i>
+        {% endfor %}
+      </div>
+      <div class="price">{{ price|usd }}</div>
+    </div>
+
+    <!-- POST adds this item to the logged-in user's cart -->
+    <form action="{{ url_for('cart_add', item_id=id) }}" method="post">
+      <button type="submit" class="btn btn-crimson add-cart">
+        <i class="bi bi-cart3 me-1"></i>Add to Cart
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% block title %}: Checkout{% endblock %}
+
+{% block main %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="cm-heading mb-1">Your Cart</h1>
+    <p class="cm-sub mb-4">Review items and complete your payment.</p>
+
+    {% if not items %}
+      <!-- Empty cart -->
+      <div class="text-center py-5">
+        <i class="bi bi-cart-x display-4 text-secondary"></i>
+        <p class="mt-3 cm-sub">Your cart is empty.</p>
+        <a href="{{ url_for('catalogue') }}" class="btn btn-crimson">Browse Catalogue</a>
+      </div>
+    {% else %}
+    <div class="row g-4">
+
+      <!-- ===================== CART LIST ===================== -->
+      <div class="col-lg-7">
+        <div class="checkout-card">
+          <h5 class="fw-bold mb-3">Items in Cart</h5>
+
+          {% for item in items %}
+            <div class="d-flex align-items-center gap-3 py-3 {% if not loop.last %}border-bottom{% endif %}">
+              <img class="cart-item-img"
+                   src="{{ url_for('catalogue_image', item_id=item.item_id) }}"
+                   alt="{{ item.name }}">
+              <div class="flex-grow-1">
+                <div class="fw-semibold">{{ item.name }}</div>
+                <div class="text-secondary small">Qty: {{ item.qty }}</div>
+              </div>
+              <div class="price fw-bold">{{ item.line_total|usd }}</div>
+              <!-- Remove this cart line -->
+              <form action="{{ url_for('cart_remove', cart_id=item.cart_id) }}" method="post">
+                <button type="submit" class="btn btn-sm text-danger" title="Remove">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </div>
+          {% endfor %}
+
+          <!-- Totals -->
+          <div class="mt-3 pt-3 border-top">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-secondary">Subtotal</span>
+              <span>{{ subtotal|usd }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Shipping</span>
+              <span>{{ shipping|usd }}</span>
+            </div>
+            <div class="d-flex justify-content-between total-row">
+              <span>Total</span>
+              <span>{{ total|usd }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PAYMENT FORM ===================== -->
+      <div class="col-lg-5">
+        <div class="checkout-card">
+          <h5 class="fw-bold mb-1">Payment Details</h5>
+          <p class="cm-sub small mb-3">We accept major credit &amp; debit cards.</p>
+
+          <div class="pay-icons mb-3">
+            <i class="bi bi-credit-card-2-front"></i>
+            <i class="bi bi-paypal"></i>
+          </div>
+
+          <form action="{{ url_for('checkout') }}" method="post">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Cardholder Name</label>
+              <input type="text" name="card_name" class="form-control"
+                     placeholder="Full name on card" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Card Number</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                <input type="text" name="card_number" class="form-control"
+                       placeholder="XXXX XXXX XXXX XXXX" maxlength="19" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-7">
+                <label class="form-label fw-semibold">Expiry</label>
+                <input type="text" name="expiry" class="form-control"
+                       placeholder="MM / YY" maxlength="7" required>
+              </div>
+              <div class="col-5">
+                <label class="form-label fw-semibold">CVC</label>
+                <input type="text" name="cvc" class="form-control"
+                       placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Billing ZIP</label>
+              <input type="text" name="zip" class="form-control" placeholder="02138" required>
+            </div>
+
+            <button type="submit" class="btn btn-crimson w-100 py-2">
+              <i class="bi bi-lock-fill me-1"></i> Pay {{ total|usd }}
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
